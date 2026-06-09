@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smile Design Studio — Maria | Healthcare Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mint: #C8E6C9;
+    --mint-light: #E8F5E9;
+    --teal: #00897B;
+    --teal-dark: #00695C;
+    --coral: #FF7043;
+    --coral-light: #FBE9E7;
+    --cream: #FAFAF7;
+    --white: #FFFFFF;
+    --charcoal: #1A1A2E;
+    --mid: #4A5568;
+    --light: #718096;
+    --border: #E2E8F0;
+    --gold: #F6C90E;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,250,247,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 68px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon { width: 36px; height: 36px; }
+  .nav-logo span { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--charcoal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { background: var(--teal); color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--teal-dark); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--charcoal); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--border); padding: 1.5rem 5vw; flex-direction: column; gap: 1rem; z-index: 999; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--mid); font-size: 1rem; font-weight: 500; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding: 120px 5vw 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,230,201,0.5) 0%, transparent 70%);
+    border-radius: 50%; z-index: 0;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,112,67,0.1) 0%, transparent 70%);
+    border-radius: 50%; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--mint-light); color: var(--teal); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-eyebrow::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.15; color: var(--charcoal); margin-bottom: 1.5rem; }
+  h1 em { color: var(--teal); font-style: italic; }
+  .hero-desc { font-size: 1.05rem; color: var(--mid); line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+  .chip { background: white; border: 1px solid var(--border); color: var(--mid); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--teal); color: white; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 4px 16px rgba(0,137,123,0.3); }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,137,123,0.4); }
+  .btn-outline { border: 2px solid var(--teal); color: var(--teal); padding: 12px 28px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .btn-outline:hover { background: var(--teal); color: white; }
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .hero-card {
+    background: white; border-radius: 24px; box-shadow: var(--shadow-lg);
+    padding: 2rem; width: 100%; max-width: 420px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--coral));
+  }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center; margin-bottom: 1.5rem; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--teal); }
+  .stat-label { font-size: 0.75rem; color: var(--light); font-weight: 500; }
+  .hero-services { display: flex; flex-direction: column; gap: 0.8rem; }
+  .service-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--cream); border-radius: 12px; }
+  .service-icon { font-size: 1.4rem; }
+  .service-name { font-size: 0.9rem; font-weight: 600; color: var(--charcoal); }
+  .service-tag { margin-left: auto; background: var(--mint-light); color: var(--teal); font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 50px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5vw; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-eyebrow { display: inline-block; color: var(--coral); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--charcoal); line-height: 1.25; }
+  .section-sub { color: var(--mid); font-size: 1rem; line-height: 1.7; max-width: 560px; margin: 0.75rem auto 0; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-avatar {
+    width: 100%; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(145deg, var(--mint) 0%, var(--teal) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-avatar-svg { width: 70%; }
+  .about-badge {
+    position: absolute; bottom: -16px; right: -16px;
+    background: white; border-radius: 16px; padding: 1rem 1.25rem;
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .badge-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--coral); }
+  .badge-text { font-size: 0.75rem; color: var(--light); font-weight: 500; }
+  .about-text h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--charcoal); margin-bottom: 1rem; line-height: 1.3; }
+  .about-text p { color: var(--mid); line-height: 1.8; margin-bottom: 1rem; font-size: 0.97rem; }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+  .tool-tag { background: white; border: 1px solid var(--border); color: var(--charcoal); padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+  .niche-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .niche-card { background: white; border-radius: 12px; padding: 1rem; border-left: 3px solid var(--teal); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .niche-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .niche-card p { font-size: 0.8rem; color: var(--light); }
+
+  /* ── PORTFOLIO FILTERS ── */
+  .filter-bar { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-btn { padding: 8px 20px; border-radius: 50px; border: 1.5px solid var(--border); background: white; color: var(--mid); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--teal); border-color: var(--teal); color: white; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); cursor: pointer;
+    transition: all 0.3s; position: relative;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .project-thumb { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: var(--mint-light); }
+  .project-thumb-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--mint-light), var(--mint)); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .project-badge { position: absolute; top: 12px; right: 12px; background: var(--coral); color: white; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 50px; }
+  .project-info { padding: 1.25rem; }
+  .project-cat { font-size: 0.72rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; line-height: 1.3; }
+  .project-desc { font-size: 0.82rem; color: var(--light); line-height: 1.6; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; }
+  .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .project-tag { font-size: 0.7rem; color: var(--light); background: var(--cream); padding: 2px 8px; border-radius: 50px; }
+  .view-btn { background: var(--teal); color: white; border: none; padding: 6px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .loading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius); height: 320px; }
+  @keyframes shimmer { 0%{background-position: 200% 0} 100%{background-position: -200% 0} }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem; backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: white; border-radius: 24px; max-width: 760px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    transform: translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-images { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 1.5rem 1.5rem 0; }
+  .modal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; background: var(--mint-light); }
+  .modal-img-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--mint-light), var(--mint)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .modal-body { padding: 1.5rem; }
+  .modal-cat { font-size: 0.75rem; font-weight: 700; color: var(--coral); text-transform: uppercase; letter-spacing: 0.08em; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--charcoal); margin: 0.4rem 0 1rem; }
+  .modal-desc { color: var(--mid); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .modal-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .feature-chip { background: var(--mint-light); color: var(--teal); padding: 5px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; }
+  .modal-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .gumroad-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: white; text-decoration: none; padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+  .gumroad-btn:hover { background: #E64A19; transform: translateY(-2px); }
+  .modal-close { margin-left: auto; background: var(--cream); border: none; color: var(--mid); font-size: 1.2rem; padding: 8px 14px; border-radius: 50px; cursor: pointer; }
+  .product-includes { margin-top: 1.25rem; background: var(--cream); border-radius: 12px; padding: 1rem 1.25rem; }
+  .product-includes h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.6rem; }
+  .includes-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .include-item { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--mid); }
+  .include-item::before { content: '✓'; color: var(--teal); font-weight: 700; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: white; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .review-card { background: var(--cream); border-radius: var(--radius); padding: 1.5rem; position: relative; }
+  .review-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--mint); position: absolute; top: 0.5rem; right: 1rem; line-height: 1; }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .review-text { font-size: 0.9rem; color: var(--mid); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--mint)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 1rem; flex-shrink: 0; }
+  .reviewer-name { font-weight: 700; font-size: 0.9rem; color: var(--charcoal); }
+  .reviewer-role { font-size: 0.78rem; color: var(--light); }
+
+  /* ── CONTACT ── */
+  #contact { background: linear-gradient(135deg, var(--charcoal) 0%, #16213E 100%); }
+  #contact h2 { color: white; }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  #contact .section-eyebrow { color: var(--mint); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.3rem; margin-bottom: 1.25rem; }
+  .social-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .social-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; padding: 0.75rem 1rem; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 0.88rem; transition: all 0.2s; }
+  .social-link:hover { background: rgba(255,255,255,0.12); transform: translateX(4px); }
+  .social-link .sicon { font-size: 1.2rem; width: 30px; text-align: center; }
+  .contact-form { background: white; border-radius: 20px; padding: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal);
+    background: var(--cream); transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); background: white; }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .send-btn { width: 100%; background: var(--teal); color: white; border: none; padding: 13px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .send-btn:hover { background: var(--teal-dark); }
+  .form-success { text-align: center; padding: 2rem; display: none; }
+  .form-success.show { display: block; }
+  .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .form-success p { color: var(--teal); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--charcoal); padding: 2.5rem 5vw; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer p { color: rgba(255,255,255,0.45); font-size: 0.82rem; }
+  footer a { color: var(--mint); text-decoration: none; }
+
+  /* ── CHATBOT ── */
+  .chat-toggle {
+    position: fixed; bottom: 24px; right: 24px; z-index: 1500;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border: none; color: white; font-size: 1.5rem;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(0,137,123,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s;
+  }
+  .chat-toggle:hover { transform: scale(1.1); }
+  .chat-window {
+    position: fixed; bottom: 92px; right: 24px; z-index: 1500;
+    width: 340px; max-height: 480px;
+    background: white; border-radius: 20px; box-shadow: var(--shadow-lg);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: scale(0.8) translateY(20px); transform-origin: bottom right;
+    opacity: 0; pointer-events: none; transition: all 0.3s;
+  }
+  .chat-window.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+  .chat-header { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+  .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .chat-name { font-weight: 700; font-size: 0.9rem; }
+  .chat-status { font-size: 0.72rem; opacity: 0.8; }
+  .chat-close { margin-left: auto; background: none; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .msg { max-width: 85%; padding: 0.65rem 1rem; border-radius: 14px; font-size: 0.85rem; line-height: 1.55; }
+  .msg.bot { background: var(--cream); color: var(--charcoal); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--teal); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-input-row { padding: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 0.5rem; }
+  .chat-input { flex: 1; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 50px; font-size: 0.85rem; outline: none; font-family: 'DM Sans', sans-serif; }
+  .chat-input:focus { border-color: var(--teal); }
+  .chat-send { background: var(--teal); color: white; border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 0.9rem; }
+
+  /* ── ADMIN ── */
+  .admin-panel {
+    position: fixed; inset: 0; z-index: 3000;
+    background: var(--cream); overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.4s;
+  }
+  .admin-panel.open { transform: translateX(0); }
+  .admin-header { background: var(--charcoal); color: white; padding: 1.25rem 2rem; display: flex; align-items: center; gap: 1rem; }
+  .admin-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; }
+  .admin-close-btn { margin-left: auto; background: rgba(255,255,255,0.1); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+  .admin-body { padding: 2rem; max-width: 900px; margin: 0 auto; }
+  .admin-login { background: white; border-radius: 20px; padding: 2.5rem; max-width: 400px; margin: 2rem auto; box-shadow: var(--shadow); }
+  .admin-login h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--charcoal); }
+  .admin-form-group { margin-bottom: 1rem; }
+  .admin-form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .admin-form-group input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+  .admin-form-group input:focus { border-color: var(--teal); }
+  .admin-login-btn { width: 100%; background: var(--teal); color: white; border: none; padding: 12px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; font-family: 'DM Sans', sans-serif; }
+  .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0; }
+  .admin-tab { padding: 10px 20px; border: none; background: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; color: var(--light); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+  .admin-tab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+  .add-project-form { background: white; border-radius: 16px; padding: 1.75rem; box-shadow: var(--shadow); }
+  .add-project-form h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--charcoal); }
+  .form2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .admin-input, .admin-select, .admin-textarea {
+    width: 100%; padding: 9px 13px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none;
+    transition: border-color 0.2s; background: var(--cream); color: var(--charcoal);
+  }
+  .admin-input:focus, .admin-select:focus, .admin-textarea:focus { border-color: var(--teal); background: white; }
+  .admin-textarea { height: 100px; resize: vertical; }
+  .admin-submit { background: var(--teal); color: white; border: none; padding: 11px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 1rem; }
+  .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .admin-table th { background: var(--charcoal); color: white; padding: 12px 16px; text-align: left; font-size: 0.82rem; font-weight: 600; }
+  .admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--mid); vertical-align: middle; }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-table tr:hover td { background: var(--cream); }
+  .admin-del-btn { background: #FEE2E2; color: #DC2626; border: none; padding: 4px 12px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .admin-trigger { position: fixed; bottom: 24px; left: 24px; z-index: 1400; background: var(--charcoal); color: white; border: none; padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; }
+  .admin-trigger:hover { opacity: 1; }
+  .msg-unread { font-weight: 700; color: var(--charcoal) !important; }
+  .badge-dot { display: inline-block; width: 8px; height: 8px; background: var(--coral); border-radius: 50%; margin-left: 6px; }
+  .empty-state { text-align: center; padding: 3rem; color: var(--light); }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 100px; }
+    .hero-visual { order: -1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .niche-cards { grid-template-columns: 1fr; }
+    .modal-images { grid-template-columns: 1fr; }
+    .form2-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .chat-window { width: calc(100vw - 32px); right: 16px; }
+    .admin-panel { width: 100%; }
+    .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+  }
+
+  /* ── SCROLL TOP ── */
+  .scroll-top { position: fixed; bottom: 24px; right: 90px; z-index: 1400; background: white; border: 1.5px solid var(--border); color: var(--charcoal); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); opacity: 0; transition: opacity 0.3s; font-size: 0.9rem; }
+  .scroll-top.show { opacity: 1; }
+
+  /* notification toast */
+  .toast { position: fixed; top: 80px; right: 20px; z-index: 9999; background: var(--teal); color: white; padding: 12px 20px; border-radius: 12px; font-size: 0.88rem; font-weight: 500; box-shadow: var(--shadow-lg); transform: translateY(-20px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="18" fill="#C8E6C9"/>
+      <path d="M10 20 Q14 26 18 22 Q22 26 26 20 Q24 28 18 30 Q12 28 10 20Z" fill="#00897B"/>
+      <circle cx="13" cy="15" r="2.5" fill="#00897B" opacity="0.6"/>
+      <circle cx="23" cy="15" r="2.5" fill="#00897B" opacity="0.6"/>
+      <path d="M14 18 Q18 22 22 18" stroke="#00897B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span>Smile Design Studio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://smiledesignstudio.gumroad.com/" target="_blank">Shop on Gumroad</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="https://smiledesignstudio.gumroad.com/" target="_blank">🛒 Shop on Gumroad</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Healthcare Design Specialist</div>
+    <h1>Designs that Make <em>Patients Smile</em> &amp; Clinics Thrive</h1>
+    <p class="hero-desc">Hi, I'm Maria — a graphic designer specialising in dental and physiotherapy brands. I create mascot characters, branding kits, patient education infographics, and icon sets — all built in Illustrator with Canva-ready versions.</p>
+    <div class="hero-chips">
+      <span class="chip">🦷 Dental Niche</span>
+      <span class="chip">🧘 Physiotherapy</span>
+      <span class="chip">🎨 Adobe Illustrator</span>
+      <span class="chip">📄 Canva Editable</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#portfolio">View Portfolio <span>→</span></a>
+      <a class="btn-outline" href="https://smiledesignstudio.gumroad.com/" target="_blank">Shop Designs</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-stats">
+        <div><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+        <div><div class="stat-num">100+</div><div class="stat-label">Clients</div></div>
+        <div><div class="stat-num">5★</div><div class="stat-label">Rating</div></div>
+      </div>
+      <div class="hero-services">
+        <div class="service-row"><span class="service-icon">🦷</span><span class="service-name">Mascot Characters</span><span class="service-tag">Dental</span></div>
+        <div class="service-row"><span class="service-icon">🎨</span><span class="service-name">Branding Kits</span><span class="service-tag">Physio</span></div>
+        <div class="service-row"><span class="service-icon">📊</span><span class="service-name">Infographics</span><span class="service-tag">Education</span></div>
+        <div class="service-row"><span class="service-icon">✦</span><span class="service-name">Icon Sets</span><span class="service-tag">Premium</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <div class="about-avatar">
+        <svg class="about-avatar-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="80" rx="52" ry="56" fill="white" opacity="0.9"/>
+          <circle cx="100" cy="72" r="36" fill="#FBBF24" opacity="0.3"/>
+          <path d="M68 72 Q100 110 132 72" fill="white" opacity="0.7"/>
+          <circle cx="86" cy="66" r="5" fill="#1A1A2E" opacity="0.7"/>
+          <circle cx="114" cy="66" r="5" fill="#1A1A2E" opacity="0.7"/>
+          <path d="M88 82 Q100 92 112 82" stroke="#FF7043" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="100" cy="175" rx="58" ry="50" fill="white" opacity="0.5"/>
+          <path d="M60 130 Q100 145 140 130 L148 220 H52 Z" fill="#00897B" opacity="0.8"/>
+          <path d="M88 135 L88 180 M112 135 L112 180" stroke="white" stroke-width="3" opacity="0.6"/>
+          <circle cx="56" cy="112" r="14" fill="#00897B" opacity="0.5"/>
+          <circle cx="144" cy="112" r="14" fill="#00897B" opacity="0.5"/>
+          <!-- pencil -->
+          <rect x="155" y="40" width="8" height="30" rx="2" fill="#FBBF24" transform="rotate(20 155 40)"/>
+          <path d="M168 67 L175 80 L160 73Z" fill="#FF7043"/>
+          <!-- palette dots -->
+          <circle cx="30" cy="150" r="7" fill="#FF7043"/>
+          <circle cx="45" cy="163" r="7" fill="#FBBF24"/>
+          <circle cx="30" cy="176" r="7" fill="#00897B"/>
+          <circle cx="45" cy="137" r="7" fill="#C8E6C9"/>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <div class="badge-num">3+</div>
+        <div class="badge-text">Years Creating</div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <p class="section-eyebrow">About Me</p>
+      <h3>Healthcare Branding That Connects &amp; Converts</h3>
+      <p>I'm Maria, a graphic designer with a deep focus on the dental and physiotherapy industries. I believe that great design makes clinics more trustworthy and patients feel at ease before they even walk through the door.</p>
+      <p>Every product I create is built from scratch in Adobe Illustrator, then packaged with Canva-editable PDFs, professional mockups, and polished previews — so you get commercial-grade assets without the agency price tag.</p>
+      <div class="tools-list">
+        <span class="tool-tag">🎨 Adobe Illustrator</span>
+        <span class="tool-tag">📄 Canva</span>
+        <span class="tool-tag">🖼️ Mockups</span>
+        <span class="tool-tag">🛒 Gumroad</span>
+        <span class="tool-tag">✦ SVG &amp; PNG</span>
+        <span class="tool-tag">📐 AI &amp; EPS</span>
+      </div>
+      <div class="niche-cards">
+        <div class="niche-card">
+          <h4>🦷 Dental Design</h4>
+          <p>Mascots, branding, infographics, icon sets &amp; social templates for dental clinics</p>
+        </div>
+        <div class="niche-card">
+          <h4>🧘 Physiotherapy</h4>
+          <p>Patient education visuals, exercise guides, branding kits &amp; clinic materials</p>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a class="btn-primary" href="#portfolio">See My Work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: white;">
+  <div class="section-header">
+    <span class="section-eyebrow">Portfolio</span>
+    <h2>Creative Work for Health &amp; Wellness Brands</h2>
+    <p class="section-sub">Each piece is crafted in Illustrator, packaged with Canva editable PDF, mockups &amp; previews — ready to download on Gumroad.</p>
+  </div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('mascot', this)">Mascot Characters</button>
+    <button class="filter-btn" onclick="filterProjects('branding', this)">Branding</button>
+    <button class="filter-btn" onclick="filterProjects('infographic', this)">Infographics</button>
+    <button class="filter-btn" onclick="filterProjects('icons', this)">Icon Sets</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Client Reviews</span>
+    <h2>What Healthcare Professionals Say</h2>
+    <p class="section-sub">Real feedback from dental clinics and physiotherapy practices who have used our designs.</p>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="skeleton" style="height:200px;"></div>
+    <div class="skeleton" style="height:200px;"></div>
+    <div class="skeleton" style="height:200px;"></div>
+    <div class="skeleton" style="height:200px;"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h2 style="color:white;">Let's Work Together</h2>
+    <p class="section-sub">Have a project in mind? Reach out and I'll get back to you within 24 hours.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <h3>Connect With Me</h3>
+      <div class="social-links">
+        <a class="social-link" href="https://smiledesignstudio.gumroad.com/" target="_blank">
+          <span class="sicon">🛒</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">Gumroad Shop</div><div style="font-size:0.75rem;opacity:0.7;">smiledesignstudio.gumroad.com</div></div>
+        </a>
+        <a class="social-link" href="https://wa.me/923358480026" target="_blank">
+          <span class="sicon">💬</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">WhatsApp</div><div style="font-size:0.75rem;opacity:0.7;">+92 335 848 0026</div></div>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/mira59271/" target="_blank">
+          <span class="sicon">📸</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">Instagram</div><div style="font-size:0.75rem;opacity:0.7;">@mira59271</div></div>
+        </a>
+        <a class="social-link" href="https://www.tiktok.com/@mira59271" target="_blank">
+          <span class="sicon">🎵</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">TikTok</div><div style="font-size:0.75rem;opacity:0.7;">@mira59271</div></div>
+        </a>
+        <a class="social-link" href="https://www.pinterest.com/swan829/" target="_blank">
+          <span class="sicon">📌</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">Pinterest</div><div style="font-size:0.75rem;opacity:0.7;">@swan829</div></div>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/anoswan12" target="_blank">
+          <span class="sicon">👥</span>
+          <div><div style="font-weight:700;font-size:0.85rem;">Facebook</div><div style="font-size:0.75rem;opacity:0.7;">anoswan12</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="contact-form">
+        <div id="contactFormWrap">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:1.25rem;color:var(--charcoal);">Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Your Name</label><input type="text" id="cName" placeholder="Dr. Sarah" /></div>
+            <div class="form-group"><label>Email Address</label><input type="email" id="cEmail" placeholder="hello@clinic.com" /></div>
+          </div>
+          <div class="form-group"><label>Subject</label><input type="text" id="cSubject" placeholder="I need a dental branding kit…" /></div>
+          <div class="form-group"><label>Message</label><textarea id="cMessage" placeholder="Tell me about your project…"></textarea></div>
+          <button class="send-btn" onclick="sendMessage()">Send Message ✉️</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <p>Message sent! I'll reply within 24 hours.</p>
+          <p style="color:var(--light);font-size:0.85rem;margin-top:0.5rem;">Or reach me directly on WhatsApp for faster response.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Smile Design Studio · Maria · All products made in Adobe Illustrator · <a href="https://smiledesignstudio.gumroad.com/" target="_blank">Shop on Gumroad</a></p>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- CHATBOT -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">😊</div>
+    <div>
+      <div class="chat-name">Maria's Studio Bot</div>
+      <div class="chat-status">Usually replies instantly</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Hi there! 👋 I'm Maria's studio assistant. How can I help you today?</div>
+    <div class="msg bot">You can ask me about: our products, pricing, file formats, or how to order.</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ADMIN TRIGGER -->
+<button class="admin-trigger" onclick="openAdmin()">⚙ Admin</button>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projectModal" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <div style="font-size:1.4rem;">🎨</div>
+    <h2>Studio Admin Dashboard</h2>
+    <button class="admin-close-btn" onclick="closeAdmin()">✕ Close</button>
+  </div>
+  <div class="admin-body">
+    <!-- LOGIN -->
+    <div id="adminLogin">
+      <div class="admin-login">
+        <h3>🔐 Admin Login</h3>
+        <p style="color:var(--light);font-size:0.85rem;margin-bottom:1.5rem;">Enter your credentials to access the dashboard.</p>
+        <div class="admin-form-group"><label>Email</label><input type="email" id="adminEmail" value="maria@smiledesignstudio.com" /></div>
+        <div class="admin-form-group"><label>Password</label><input type="password" id="adminPass" placeholder="Enter password" /></div>
+        <button class="admin-login-btn" onclick="adminLogin()">Login to Dashboard</button>
+        <p style="color:var(--light);font-size:0.78rem;text-align:center;margin-top:1rem;">Password: admin2024secure</p>
+      </div>
+    </div>
+    <!-- DASHBOARD -->
+    <div id="adminDashboard" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('projects',this)">📁 Projects</button>
+        <button class="admin-tab" onclick="switchTab('messages',this)">✉️ Messages <span class="badge-dot" id="msgBadge" style="display:none;"></span></button>
+        <button class="admin-tab" onclick="switchTab('addproject',this)">➕ Add Project</button>
+      </div>
+      <!-- Projects list tab -->
+      <div id="tab-projects">
+        <div id="adminProjectsList"></div>
+      </div>
+      <!-- Messages tab -->
+      <div id="tab-messages" style="display:none;">
+        <div id="adminMessagesList"></div>
+      </div>
+      <!-- Add project tab -->
+      <div id="tab-addproject" style="display:none;">
+        <div class="add-project-form">
+          <h3>Add New Project</h3>
+          <div class="form2-row" style="margin-bottom:1rem;">
+            <div><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Project Title *</label><input class="admin-input" id="pTitle" placeholder="e.g. Dental Mascot Pack" /></div>
+            <div><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Category *</label>
+              <select class="admin-select" id="pCategory">
+                <option value="mascot">Mascot Character</option>
+                <option value="branding">Branding</option>
+                <option value="infographic">Infographic</option>
+                <option value="icons">Icon Set</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem;"><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Description *</label><textarea class="admin-textarea" id="pDesc" placeholder="Describe the product, what's included, formats…"></textarea></div>
+          <div class="form2-row" style="margin-bottom:1rem;">
+            <div><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Gumroad Link</label><input class="admin-input" id="pGumroad" placeholder="https://smiledesignstudio.gumroad.com/l/..." /></div>
+            <div><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Tags (comma separated)</label><input class="admin-input" id="pTags" placeholder="dental, mascot, illustrator" /></div>
+          </div>
+          <div style="margin-bottom:1rem;"><label style="font-size:0.82rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:4px;">Preview Image URLs (one per line)</label><textarea class="admin-textarea" id="pImages" placeholder="https://...&#10;https://..." style="height:80px;"></textarea></div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.88rem;font-weight:500;"><input type="checkbox" id="pFeatured" style="width:auto;" /> Mark as Featured</label>
+          </div>
+          <button class="admin-submit" onclick="addProject()">Add Project to Gallery ✓</button>
+          <div id="addProjectMsg" style="margin-top:0.75rem;font-size:0.85rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+const SUPABASE_URL = 'https://pfvuijlubdrvrxbtqswm.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmdnVpamx1YmRydnJ4YnRxc3dtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NDc3NzMsImV4cCI6MjA5NjQyMzc3M30.qpTbTyRVMVPziMnl48aXszzVfUGweUV_npV1Adcdwkw';
+
+const sb = {
+  async get(table, params='') {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}${params}`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' }
+    });
+    return r.json();
+  },
+  async post(table, data) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(data)
+    });
+    return r;
+  },
+  async delete(table, id) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
+      method: 'DELETE',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    });
+    return r;
+  },
+  async patch(table, id, data) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return r;
+  }
+};
+
+// ── STATE ──
+let allProjects = [];
+let currentFilter = 'all';
+
+// ── LOAD DATA ──
+async function loadProjects() {
+  try {
+    const data = await sb.get('projects', '?order=sort_order.asc,created_at.desc');
+    allProjects = data;
+    renderProjects(data);
+  } catch(e) {
+    document.getElementById('projectsGrid').innerHTML = '<div class="empty-state"><div class="empty-icon">🎨</div><p>Projects loading…</p></div>';
+  }
+}
+
+async function loadReviews() {
+  try {
+    const data = await sb.get('reviews', '?is_visible=eq.true&order=created_at.asc');
+    renderReviews(data);
+  } catch(e) {
+    document.getElementById('reviewsGrid').innerHTML = '';
+  }
+}
+
+function catEmoji(cat) {
+  return { mascot:'🦷', branding:'🎨', infographic:'📊', icons:'✦', other:'⭐' }[cat] || '⭐';
+}
+
+function renderProjects(projects) {
+  const grid = document.getElementById('projectsGrid');
+  if (!projects.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎨</div><p>No projects in this category yet.</p></div>';
+    return;
+  }
+  grid.innerHTML = projects.map(p => `
+    <div class="project-card" onclick="openProject('${p.id}')">
+      ${p.preview_images && p.preview_images.length
+        ? `<img class="project-thumb" src="${p.preview_images[0]}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="project-thumb-placeholder" style="display:none;">${catEmoji(p.category)}</div>`
+        : `<div class="project-thumb-placeholder">${catEmoji(p.category)}</div>`
+      }
+      ${p.is_featured ? '<div class="project-badge">⭐ Featured</div>' : ''}
+      <div class="project-info">
+        <div class="project-cat">${p.category.toUpperCase()}</div>
+        <div class="project-title">${p.title}</div>
+        <div class="project-desc">${p.description || ''}</div>
+        <div class="project-footer">
+          <div class="project-tags">${(p.tags||[]).slice(0,2).map(t=>`<span class="project-tag">${t}</span>`).join('')}</div>
+          <button class="view-btn">View →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderReviews(reviews) {
+  const grid = document.getElementById('reviewsGrid');
+  if (!reviews.length) { grid.innerHTML = ''; return; }
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card fade-up">
+      <div class="stars">${'★'.repeat(r.rating||5)}</div>
+      <p class="review-text">${r.review_text}</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">${r.client_name.charAt(0)}</div>
+        <div>
+          <div class="reviewer-name">${r.client_name}</div>
+          <div class="reviewer-role">${r.client_role||''}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUp();
+}
+
+// ── FILTER ──
+function filterProjects(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all' ? allProjects : allProjects.filter(p => p.category === cat);
+  renderProjects(filtered);
+}
+
+// ── MODAL ──
+function openProject(id) {
+  const p = allProjects.find(x => x.id === id);
+  if (!p) return;
+  const images = p.preview_images || [];
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `
+    ${images.length ? `<div class="modal-images">${images.map(img=>`<img class="modal-img" src="${img}" alt="${p.title}" onerror="this.style.display='none'" />`).join('')}</div>` : `<div style="padding:1.5rem 1.5rem 0;"><div class="modal-img-placeholder">${catEmoji(p.category)}</div></div>`}
+    <div class="modal-body">
+      <div class="modal-cat">${p.category.toUpperCase()}</div>
+      <h2 class="modal-title">${p.title}</h2>
+      <p class="modal-desc">${p.description || ''}</p>
+      <div class="modal-features">${(p.tags||[]).map(t=>`<span class="feature-chip">${t}</span>`).join('')}</div>
+      <div class="product-includes">
+        <h4>What's Included:</h4>
+        <div class="includes-list">
+          <span class="include-item">Adobe Illustrator (.AI)</span>
+          <span class="include-item">Canva Editable PDF</span>
+          <span class="include-item">Mockup Files</span>
+          <span class="include-item">Preview Images</span>
+          <span class="include-item">Commercial License</span>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:1.5rem;">
+        ${p.gumroad_link ? `<a class="gumroad-btn" href="${p.gumroad_link}" target="_blank">🛒 Get on Gumroad</a>` : ''}
+        <a href="https://wa.me/923358480026?text=Hi Maria, I'm interested in: ${encodeURIComponent(p.title)}" target="_blank" style="color:var(--teal);font-weight:600;text-decoration:none;font-size:0.88rem;">💬 Ask on WhatsApp</a>
+        <button class="modal-close" onclick="closeModalBtn()">✕ Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('projectModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('projectModal')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('projectModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── CONTACT ──
+async function sendMessage() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value.trim();
+  const message = document.getElementById('cMessage').value.trim();
+  if (!name || !email || !message) { showToast('Please fill in all required fields.'); return; }
+  const btn = document.querySelector('.send-btn');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  try {
+    await sb.post('messages', { name, email, subject, message });
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+    showToast('Message sent successfully!');
+  } catch(e) {
+    showToast('Error sending message. Please try WhatsApp.');
+    btn.textContent = 'Send Message ✉️'; btn.disabled = false;
+  }
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── CHAT ──
+const chatFAQ = [
+  [/price|cost|how much/i, "Our products range from $5–$30 on Gumroad. Each listing shows the exact price. 👉 https://smiledesignstudio.gumroad.com/"],
+  [/format|file|illustrator|canva|svg|png/i, "All products are made in Adobe Illustrator and include: ✓ AI source file ✓ Canva editable PDF ✓ SVG & PNG exports ✓ Mockup previews"],
+  [/dental|teeth|tooth/i, "We specialise in dental design! Products include mascot characters, icon sets, branding kits & patient education infographics for dental clinics."],
+  [/physio|therapy|exercise/i, "We have physio-specific mascots, branding kits & patient education materials. Great for physiotherapy clinics!"],
+  [/mascot|character/i, "Our mascot characters are fully editable in Illustrator, come in multiple poses, and are perfect for dental & physio clinics. Check them in the Portfolio section!"],
+  [/contact|reach|whatsapp|email/i, "Reach Maria on WhatsApp: +92 335 848 0026, Instagram: @mira59271, or use the contact form on this page!"],
+  [/gumroad|buy|purchase|order/i, "You can purchase all products at: https://smiledesignstudio.gumroad.com/ — instant download after payment!"],
+  [/custom|bespoke|unique/i, "Yes! Maria takes custom orders. Message her on WhatsApp (+92 335 848 0026) to discuss your project requirements."],
+  [/hi|hello|hey|hola/i, "Hi there! 👋 How can I help you today? Ask me about products, formats, pricing, or custom orders!"],
+];
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+  document.getElementById('chatToggle').textContent = chatOpen ? '✕' : '💬';
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  appendMsg(msg, 'user');
+  setTimeout(() => {
+    const reply = getChatReply(msg);
+    appendMsg(reply, 'bot');
+  }, 600);
+}
+
+function appendMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function getChatReply(msg) {
+  for (const [re, ans] of chatFAQ) {
+    if (re.test(msg)) return ans;
+  }
+  return "Great question! For a detailed answer, message Maria directly on WhatsApp: +92 335 848 0026 or check the portfolio section above 😊";
+}
+
+// ── ADMIN ──
+let adminLoggedIn = false;
+
+function openAdmin() {
+  document.getElementById('adminPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function adminLogin() {
+  const email = document.getElementById('adminEmail').value;
+  const pass = document.getElementById('adminPass').value;
+  if (email === 'maria@smiledesignstudio.com' && pass === 'admin2024secure') {
+    adminLoggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    loadAdminProjects();
+    loadAdminMessages();
+  } else {
+    showToast('Invalid credentials. Check the hint below.');
+  }
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['projects','messages','addproject'].forEach(t => {
+    document.getElementById(`tab-${t}`).style.display = t === name ? 'block' : 'none';
+  });
+  if (name === 'messages') loadAdminMessages();
+}
+
+async function loadAdminProjects() {
+  const data = await sb.get('projects', '?order=sort_order.asc,created_at.desc');
+  const el = document.getElementById('adminProjectsList');
+  el.innerHTML = `
+    <table class="admin-table">
+      <thead><tr><th>Title</th><th>Category</th><th>Featured</th><th>Created</th><th>Action</th></tr></thead>
+      <tbody>${data.map(p=>`
+        <tr>
+          <td style="font-weight:600;color:var(--charcoal)">${p.title}</td>
+          <td>${p.category}</td>
+          <td>${p.is_featured ? '⭐ Yes' : '—'}</td>
+          <td>${new Date(p.created_at).toLocaleDateString()}</td>
+          <td><button class="admin-del-btn" onclick="deleteProject('${p.id}')">Delete</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+async function loadAdminMessages() {
+  const data = await sb.get('messages', '?order=created_at.desc');
+  const unread = data.filter(m => !m.is_read).length;
+  const badge = document.getElementById('msgBadge');
+  badge.style.display = unread > 0 ? 'inline-block' : 'none';
+  const el = document.getElementById('adminMessagesList');
+  el.innerHTML = data.length ? `
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr></thead>
+      <tbody>${data.map(m=>`
+        <tr>
+          <td class="${!m.is_read?'msg-unread':''}">${m.name}</td>
+          <td>${m.email}</td>
+          <td>${m.subject||'—'}</td>
+          <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.message}</td>
+          <td>${new Date(m.created_at).toLocaleDateString()}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  ` : '<div class="empty-state"><div class="empty-icon">📭</div><p>No messages yet.</p></div>';
+}
+
+async function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  await sb.delete('projects', id);
+  allProjects = allProjects.filter(p => p.id !== id);
+  renderProjects(currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter));
+  loadAdminProjects();
+  showToast('Project deleted.');
+}
+
+async function addProject() {
+  const title = document.getElementById('pTitle').value.trim();
+  const category = document.getElementById('pCategory').value;
+  const description = document.getElementById('pDesc').value.trim();
+  const gumroad_link = document.getElementById('pGumroad').value.trim();
+  const tagsRaw = document.getElementById('pTags').value;
+  const imagesRaw = document.getElementById('pImages').value;
+  const is_featured = document.getElementById('pFeatured').checked;
+  if (!title || !description) { showToast('Title and description are required.'); return; }
+  const tags = tagsRaw.split(',').map(t=>t.trim()).filter(Boolean);
+  const preview_images = imagesRaw.split('\n').map(u=>u.trim()).filter(u=>u.startsWith('http'));
+  const btn = document.querySelector('.admin-submit');
+  btn.textContent = 'Adding…'; btn.disabled = true;
+  try {
+    const r = await sb.post('projects', { title, category, description, gumroad_link, tags, preview_images, is_featured, sort_order: 99 });
+    if (r.ok || r.status === 201) {
+      document.getElementById('addProjectMsg').innerHTML = '<span style="color:var(--teal);font-weight:600;">✓ Project added! It\'s now live in the gallery.</span>';
+      // clear form
+      ['pTitle','pDesc','pGumroad','pTags','pImages'].forEach(id => document.getElementById(id).value='');
+      document.getElementById('pFeatured').checked = false;
+      await loadProjects();
+      loadAdminProjects();
+    } else {
+      document.getElementById('addProjectMsg').innerHTML = '<span style="color:red;">Error adding project. Try again.</span>';
+    }
+  } catch(e) {
+    document.getElementById('addProjectMsg').innerHTML = '<span style="color:red;">Network error.</span>';
+  }
+  btn.textContent = 'Add Project to Gallery ✓'; btn.disabled = false;
+}
+
+// ── NAV ──
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── SCROLL ──
+window.addEventListener('scroll', () => {
+  const st = document.getElementById('scrollTop');
+  st.classList.toggle('show', window.scrollY > 400);
+});
+
+// ── FADE UP ──
+function observeFadeUp() {
+  const els = document.querySelectorAll('.fade-up:not(.visible)');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  loadProjects();
+  loadReviews();
+  observeFadeUp();
+  // Animated number counters in hero
+  const nums = document.querySelectorAll('.stat-num');
+  nums.forEach(n => {
+    const target = n.textContent;
+    if (target.endsWith('+')) {
+      const val = parseInt(target);
+      let c = 0;
+      const step = Math.ceil(val/30);
+      const t = setInterval(()=>{ c=Math.min(c+step,val); n.textContent=c+'+'; if(c>=val) clearInterval(t); },50);
+    }
+  });
+});
+</script>
+</body>
+</html>
